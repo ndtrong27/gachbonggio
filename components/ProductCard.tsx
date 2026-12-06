@@ -10,7 +10,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, priority = false }: ProductCardProps) {
-  const imageUrl = product.image_url || '/images/placeholder.jpg';
+  const imageUrl = product.image_url || '/images/logo.png';
 
   // Get color style badge
   const getColorBadge = (color: string) => {

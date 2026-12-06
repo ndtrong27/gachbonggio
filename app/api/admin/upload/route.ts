@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { supabaseAdmin } from '@/lib/supabase-admin';
 import { checkIsAdmin } from '@/lib/admin-auth';
 
 export async function POST(req: NextRequest) {
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(arrayBuffer);
 
     // Upload to Supabase Storage bucket 'product-images'
-    const { error } = await supabase.storage
+    const { error } = await supabaseAdmin.storage
       .from('product-images')
       .upload(fileName, buffer, {
         contentType: file.type || 'image/jpeg',
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Get public URL
-    const { data: urlData } = supabase.storage
+    const { data: urlData } = supabaseAdmin.storage
       .from('product-images')
       .getPublicUrl(fileName);
 
